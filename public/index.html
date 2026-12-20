@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d31">
+  <title>Secret Santa, Sorted</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/santa-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true">✦　❄　✧　❄　✦　　❄　✧　❄　✦</div>
+  <header class="topbar">
+    <a class="brand" href="#"><img class="brand-logo" src="/assets/secret-santa-christmas-hero.png" alt="Secret Santa Christmas logo"><span>Secret Santa<span class="brand-light">, Sorted</span></span></a>
+    <nav id="nav" class="nav hidden">
+      <button class="nav-link" data-view="dashboard">Dashboard</button>
+      <button class="nav-link" data-view="groups">My groups</button>
+      <button class="nav-link" data-view="wishlist">Wishlist</button>
+      <button class="nav-link" data-view="gifts">Send gifts</button>
+      <button class="nav-link" data-view="surprise">Mystery gifts</button>
+      <button class="nav-link" data-view="notifications">Notifications <span id="notice-count" class="count"></span></button>
+      <button id="logout" class="button button-outline button-small">Sign out</button>
+    </nav>
+    <div id="guest-nav"><span class="tiny-label">A little magic, thoughtfully organized</span></div>
+  </header>
+
+  <main>
+    <section id="auth-view" class="auth-layout">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="sparkle">✧</span> THE JOY OF GIVING, MADE SIMPLE</div>
+        <h1>Make their<br><em>Christmas</em><br>feel magical.</h1>
+        <p class="hero-sub">A thoughtful little space for friends, far-apart families and unforgettable Secret Santa surprises.</p>
+        <div class="hero-points"><span>✦ Private matches</span><span>✦ Wishlists that help</span><span>✦ One joyful reveal</span></div>
+        <div class="hero-art">
+          <div class="gift gift-one"><span>✦</span></div><div class="gift gift-two"><span>✦</span></div><div class="gift gift-three"><span>✦</span></div>
+          <div class="art-caption">The best gifts come with a little thought.</div>
+        </div>
+      </div>
+      <div class="auth-card">
+        <div class="auth-tabs"><button class="tab active" data-auth="login">Sign in</button><button class="tab" data-auth="register">Create account</button></div>
+        <div id="login-form">
+          <div class="card-kicker">WELCOME BACK</div><h2>Your festive corner awaits.</h2>
+          <label>Email address<input id="login-email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+          <label>Password<input id="login-password" type="password" placeholder="Your password" autocomplete="current-password"></label>
+          <button id="login-btn" class="button button-primary full">Sign in <span>→</span></button>
+        </div>
+        <div id="register-form" class="hidden">
+          <div class="card-kicker">JOIN THE CELEBRATION</div><h2>Let's make some magic.</h2>
+          <label>Your name<input id="reg-name" placeholder="e.g. Zainab" maxlength="60"></label>
+          <label>Email address<input id="reg-email" type="email" placeholder="you@example.com"></label>
+          <label>City <span class="optional">optional</span><input id="reg-city" placeholder="e.g. Kurnool"></label>
+          <label>Password<input id="reg-password" type="password" placeholder="At least 8 characters"></label>
+          <button id="register-btn" class="button button-primary full">Create my account <span>→</span></button>
+        </div>
+        <p class="auth-foot">Made for good friends and even better surprises.</p>
+        <div id="auth-error" class="error-message"></div>
+      </div>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="welcome-row">
+        <div><div class="eyebrow">YOUR FESTIVE HQ</div><h1 id="welcome-title">Welcome back.</h1><p class="muted">A little planning. A lot of Christmas magic.</p></div>
+        <div class="countdown-card"><span class="countdown-icon">✧</span><div><small>CHRISTMAS COUNTDOWN</small><strong id="countdown">-- days</strong></div></div>
+      </div>
+      <div id="view-dashboard" class="view-panel">
+        <div class="section-heading"><div><div class="card-kicker">YOUR SPACE</div><h2>Let the festivities begin.</h2></div><button class="button button-primary" data-action="create-group">＋ Create a group</button></div>
+        <div class="stats-grid"><div class="stat-card"><span>🎄</span><small>MY GROUPS</small><strong id="stat-groups">0</strong></div><div class="stat-card"><span>🎁</span><small>GIFT EXCHANGES</small><strong id="stat-draws">0</strong></div><div class="stat-card"><span>🔔</span><small>UNREAD UPDATES</small><strong id="stat-notices">0</strong></div></div>
+        <div class="content-grid"><div><div class="section-title-row"><h3>Your groups</h3><button class="text-button" data-view="groups">View all →</button></div><div id="dashboard-groups" class="group-grid"></div></div><aside class="side-card"><div class="side-icon">✧</div><h3>A lovely little reminder</h3><p>The best Secret Santa gifts aren't always the biggest. They're the ones that say, “I thought of you.”</p><div class="side-divider"></div><small>THE SECRET SANTA PROMISE</small><strong>Keep the surprise.<br>Share the joy.</strong></aside></div>
+      </div>
+      <div id="view-groups" class="view-panel hidden">
+        <div class="section-heading"><div><div class="card-kicker">TOGETHER IS THE BEST PLACE TO BE</div><h2>My Secret Santa groups</h2></div><div class="inline-actions"><button class="button button-outline" data-action="join-group">Join with code</button><button class="button button-primary" data-action="create-group">＋ Create group</button></div></div>
+        <div id="all-groups" class="group-grid"></div>
+      </div>
+      <div id="view-wishlist" class="view-panel hidden">
+        <div class="section-heading"><div><div class="card-kicker">A HINT, NOT A SPOILER</div><h2>My wishlists</h2><p class="muted">Add thoughtful ideas to a group's wishlist.</p></div></div>
+        <div class="form-card"><label>Select a group<select id="wishlist-group"></select></label><div class="form-row"><label>Gift idea<input id="wish-title" placeholder="e.g. A mystery novel"></label><label>Category<select id="wish-category"><option>Books</option><option>Technology</option><option>Fashion</option><option>Stationery</option><option>Home</option><option>Experiences</option><option>Other</option></select></label></div><label>Helpful details <span class="optional">optional</span><input id="wish-note" placeholder="Favourite genre, colour, size or other clue"></label><label>Product link <span class="optional">optional</span><input id="wish-link" placeholder="https://..."></label><button id="add-wish" class="button button-primary">Add to wishlist</button></div>
+        <div id="wishlist-items" class="wishlist-list"></div>
+      </div>
+      <div id="view-gifts" class="view-panel hidden">
+        <div class="section-heading"><div><div class="card-kicker">GIVE A LITTLE JOY DIRECTLY</div><h2>Send a gift to someone</h2><p class="muted">Send a personal gift idea or open Amazon to choose and order a gift yourself.</p></div></div>
+        <div class="feature-grid"><div class="form-card"><h3>Send a personal gift</h3><label>Friend's name<input id="direct-name" placeholder="Friend's name"></label><label>Friend's email (optional)<input id="direct-email" type="email" placeholder="friend@example.com"></label><label>Gift name<input id="direct-title" placeholder="e.g. Christmas book hamper"></label><label>Gift note<textarea id="direct-note" rows="3" placeholder="A little message with your gift"></textarea></label><label>Gift/product link (optional)<input id="direct-link" placeholder="https://..."></label><button id="send-direct-gift" class="button button-primary">Save my gift plan ✨</button></div>
+        <div class="form-card"><h3>Find a gift on Amazon</h3><p class="muted">Search Amazon India for a gift. You will complete checkout on Amazon's own website.</p><label>What are you looking for?<input id="amazon-search" placeholder="e.g. books, headphones, toys"></label><button id="amazon-open" class="button button-primary">Open Amazon gift search ↗</button><p class="tiny-label">This is an external shopping link, not an official Amazon partnership or in-app checkout.</p></div></div>
+        <div class="section-title-row"><h3>My gift plans</h3></div><div id="my-gifts" class="wishlist-list"></div>
+      </div>
+      <div id="view-surprise" class="view-panel hidden">
+        <div class="section-heading"><div><div class="card-kicker">A LITTLE MYSTERY EVERY TIME</div><h2>The 10 mystery gifts</h2><p class="muted">Choose a number to reveal a clue. The gift itself stays secret.</p></div></div>
+        <div class="surprise-note">🎁 Complete your Amazon purchase first, then confirm it below to unlock one mystery-gift clue. This demo cannot verify Amazon orders or provide gifts on Amazon’s behalf.</div>
+        <div class="mystery-promo"><img src="/assets/mystery-gifts-display.png" alt="Secret Santa gifts beside a fireplace"><div><h3>Your mystery surprise</h3><p>After shopping on Amazon, confirm your purchase and choose one secret slot. You can reveal only one clue per account.</p></div></div>
+        <div id="mystery-gate" class="form-card"><p id="mystery-gate-text">Mystery gifts are locked until you confirm that you completed your Amazon order.</p><button id="confirm-amazon-order" class="button button-primary">I completed my Amazon order — unlock mystery gifts</button></div>
+        <div id="mystery-slots" class="mystery-grid"></div>
+        <div id="mystery-clue" class="form-card hidden"></div>
+        <div id="admin-vault" class="form-card admin-vault hidden"><h3>Manage the mystery gifts</h3><p class="muted">Only the first account registered on a fresh database can manage the demo mystery-gift clues. This is a project-owner role, not an Amazon administrator connection.</p><label>Gift slot (1–10)<select id="vault-number">${Array.from({length:10},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label><label>Secret gift name (admin only)<input id="vault-name" placeholder="e.g. Surprise winter hamper"></label><label>Clue for users<input id="vault-clue" placeholder="e.g. It makes chilly evenings cosier..."></label><button id="save-vault" class="button button-primary">Save mystery gift</button><div id="vault-status" class="tiny-label"></div></div>
+      </div>
+      <div id="view-notifications" class="view-panel hidden"><div class="section-heading"><div><div class="card-kicker">THE LATEST LITTLE UPDATES</div><h2>Notifications</h2></div></div><div id="notification-list" class="notification-list"></div></div>
+      <div id="group-detail" class="view-panel hidden"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden"><div class="modal-backdrop" data-close></div><div class="modal-card"><button class="modal-close" data-close aria-label="Close">×</button><div id="modal-content"></div></div></div>
+  <div id="toast" class="toast"></div>
+  <footer><span>🎅 Secret Santa, Sorted</span><span>Thoughtful giving, with a little sparkle.</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
